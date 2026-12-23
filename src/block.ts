@@ -1,5 +1,5 @@
 import { Keymap, MarkdownRenderChild, TFile } from 'obsidian';
-import type KinshipBlocksPlugin from './main';
+import type FamilyRelationshipsPlugin from './main';
 import type { Ref, Relative } from './family';
 
 export type BlockKind = 'relationships' | 'timeline' | 'media';
@@ -16,13 +16,13 @@ function parseOptions(source: string): Map<string, string> {
 	return options;
 }
 
-export class KinshipBlock extends MarkdownRenderChild {
+export class FamilyBlock extends MarkdownRenderChild {
 	private readonly options: Map<string, string>;
 	private drawn = '';
 
 	constructor(
 		containerEl: HTMLElement,
-		private readonly plugin: KinshipBlocksPlugin,
+		private readonly plugin: FamilyRelationshipsPlugin,
 		private readonly kind: BlockKind,
 		source: string,
 		private readonly path: string
@@ -52,7 +52,7 @@ export class KinshipBlock extends MarkdownRenderChild {
 		if (key === this.drawn) return;
 		this.drawn = key;
 		this.containerEl.empty();
-		this.containerEl.addClass('kinship-block');
+		this.containerEl.addClass('family-block');
 		draw(data);
 	}
 
@@ -77,25 +77,25 @@ export class KinshipBlock extends MarkdownRenderChild {
 		this.drawTitle('Family');
 		if (!sections.length) this.drawEmpty('No family relationships found.');
 		for (const { heading, people } of sections) {
-			const section = this.containerEl.createDiv({ cls: 'kinship-section' });
-			section.createDiv({ cls: 'kinship-heading', text: heading });
-			const list = section.createEl('ul', { cls: 'kinship-list' });
+			const section = this.containerEl.createDiv({ cls: 'family-section' });
+			section.createDiv({ cls: 'family-heading', text: heading });
+			const list = section.createEl('ul', { cls: 'family-list' });
 			for (const person of people) {
 				const item = list.createEl('li');
-				if (person.label) item.createSpan({ cls: 'kinship-muted', text: `${person.label}: ` });
+				if (person.label) item.createSpan({ cls: 'family-muted', text: `${person.label}: ` });
 				this.drawRef(item, person);
-				if (person.lifespan) item.createSpan({ cls: 'kinship-muted', text: ` ${person.lifespan}` });
+				if (person.lifespan) item.createSpan({ cls: 'family-muted', text: ` ${person.lifespan}` });
 			}
 		}
 	}
 
-	private drawTimeline(entries: ReturnType<KinshipBlock['timeline']>): void {
+	private drawTimeline(entries: ReturnType<FamilyBlock['timeline']>): void {
 		this.drawTitle('Timeline');
 		if (!entries.length) this.drawEmpty('No dated events found.');
-		const list = this.containerEl.createEl('ul', { cls: 'kinship-list kinship-timeline' });
+		const list = this.containerEl.createEl('ul', { cls: 'family-list family-timeline' });
 		for (const entry of entries) {
 			const item = list.createEl('li');
-			item.createSpan({ cls: 'kinship-year', text: entry.year });
+			item.createSpan({ cls: 'family-year', text: entry.year });
 			const text = item.createSpan();
 			if (entry.title) text.appendText(entry.link ? `${entry.title} ` : entry.title);
 			if (entry.link) this.drawRef(text, entry.link);
@@ -103,13 +103,13 @@ export class KinshipBlock extends MarkdownRenderChild {
 				text.appendText(', ');
 				this.drawRef(text, entry.place);
 			}
-			if (entry.age) text.createSpan({ cls: 'kinship-muted', text: ` (age ${entry.age})` });
+			if (entry.age) text.createSpan({ cls: 'family-muted', text: ` (age ${entry.age})` });
 		}
 	}
 
 	private drawMedia(items: Ref[]): void {
 		if (!items.length) return;
-		const gallery = this.containerEl.createDiv({ cls: 'kinship-gallery' });
+		const gallery = this.containerEl.createDiv({ cls: 'family-gallery' });
 		for (const item of items) {
 			const file = item.path ? this.plugin.app.vault.getAbstractFileByPath(item.path) : null;
 			if (file instanceof TFile && IMAGE.test(file.extension)) {
@@ -122,11 +122,11 @@ export class KinshipBlock extends MarkdownRenderChild {
 	}
 
 	private drawTitle(fallback: string): void {
-		this.containerEl.createDiv({ cls: 'kinship-title', text: this.options.get('title') || fallback });
+		this.containerEl.createDiv({ cls: 'family-title', text: this.options.get('title') || fallback });
 	}
 
 	private drawEmpty(text: string): void {
-		this.containerEl.createDiv({ cls: 'kinship-muted', text });
+		this.containerEl.createDiv({ cls: 'family-muted', text });
 	}
 
 	private drawRef(parent: HTMLElement, ref: Ref): HTMLElement {

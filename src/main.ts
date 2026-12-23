@@ -1,29 +1,29 @@
 import { debounce, Notice, Plugin, PluginSettingTab, Setting } from 'obsidian';
 import type { SettingDefinitionItem } from 'obsidian';
-import { KinshipBlock } from './block';
+import { FamilyBlock } from './block';
 import type { BlockKind } from './block';
 import { FamilyIndex } from './family';
 import type { NoteSource } from './family';
 
-interface KinshipBlocksSettings {
+interface FamilyRelationshipsSettings {
 	showSiblings: boolean;
 	chartedRootsBlocks: boolean;
 }
 
-const DEFAULT_SETTINGS: KinshipBlocksSettings = { showSiblings: true, chartedRootsBlocks: false };
+const DEFAULT_SETTINGS: FamilyRelationshipsSettings = { showSiblings: true, chartedRootsBlocks: false };
 
 const KINDS: BlockKind[] = ['relationships', 'timeline', 'media'];
 
-export default class KinshipBlocksPlugin extends Plugin {
-	settings: KinshipBlocksSettings = DEFAULT_SETTINGS;
-	readonly blocks = new Set<KinshipBlock>();
+export default class FamilyRelationshipsPlugin extends Plugin {
+	settings: FamilyRelationshipsSettings = DEFAULT_SETTINGS;
+	readonly blocks = new Set<FamilyBlock>();
 	private cached: FamilyIndex | null = null;
 	private chartedRootsRegistered = false;
 
 	async onload(): Promise<void> {
-		this.settings = Object.assign({}, DEFAULT_SETTINGS, (await this.loadData()) as Partial<KinshipBlocksSettings> | null);
-		this.addSettingTab(new KinshipBlocksSettingTab(this));
-		for (const kind of KINDS) this.registerBlock(`kinship-${kind}`, kind);
+		this.settings = Object.assign({}, DEFAULT_SETTINGS, (await this.loadData()) as Partial<FamilyRelationshipsSettings> | null);
+		this.addSettingTab(new FamilyRelationshipsSettingTab(this));
+		for (const kind of KINDS) this.registerBlock(`family-${kind}`, kind);
 		if (this.settings.chartedRootsBlocks) this.registerChartedRootsBlocks();
 
 		const redraw = debounce(() => this.refreshBlocks(), 300, true);
@@ -73,7 +73,7 @@ export default class KinshipBlocksPlugin extends Plugin {
 
 	private registerBlock(language: string, kind: BlockKind): void {
 		this.registerMarkdownCodeBlockProcessor(language, (source, el, ctx) => {
-			ctx.addChild(new KinshipBlock(el, this, kind, source, ctx.sourcePath));
+			ctx.addChild(new FamilyBlock(el, this, kind, source, ctx.sourcePath));
 		});
 	}
 
@@ -84,7 +84,7 @@ export default class KinshipBlocksPlugin extends Plugin {
 			this.chartedRootsRegistered = true;
 		} catch {
 			// Obsidian allows one plugin per block name.
-			new Notice('Kinship Blocks: turn off the Charted Roots plugin first, then restart Obsidian.');
+			new Notice('Family Relationships: turn off the Charted Roots plugin first, then restart Obsidian.');
 		}
 	}
 }
@@ -95,8 +95,8 @@ const CHARTED_ROOTS = {
 	desc: 'Also draw the relationships, timeline and media blocks written for the Charted Roots plugin. Turn that plugin off first.',
 };
 
-class KinshipBlocksSettingTab extends PluginSettingTab {
-	constructor(private readonly plugin: KinshipBlocksPlugin) {
+class FamilyRelationshipsSettingTab extends PluginSettingTab {
+	constructor(private readonly plugin: FamilyRelationshipsPlugin) {
 		super(plugin.app, plugin);
 	}
 
@@ -109,7 +109,7 @@ class KinshipBlocksSettingTab extends PluginSettingTab {
 	}
 
 	getControlValue(key: string): unknown {
-		return this.plugin.settings[key as keyof KinshipBlocksSettings];
+		return this.plugin.settings[key as keyof FamilyRelationshipsSettings];
 	}
 
 	async setControlValue(key: string, value: unknown): Promise<void> {

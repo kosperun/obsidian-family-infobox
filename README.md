@@ -1,13 +1,21 @@
-# Kinship Blocks
+# Family Relationships
 
 An Obsidian plugin that shows a person's family and life events inside their note, using the note's own properties.
 
-It only reads. The plugin contains no code that changes your notes, so it cannot rewrite links, reorder properties or "sync" anything behind your back. Edit the properties yourself, and the blocks update.
+It only reads. The plugin contains no code that changes your notes. Edit the properties yourself, and the blocks update.
+
+## Why I made it
+
+I kept my family tree in Obsidian with the Charted Roots plugin, and it kept damaging my notes. It rewrote them silently, in the background, and I didn't notice until later. Twice in one week, spouse links disappeared from about 17 of my notes. I traced it to the plugin's relationship sync, which was on by default on my phone.
+
+All I really used was the box listing a person's relatives, and showing that box doesn't require changing a single note. So I made a plugin that shows it and never writes to your notes.
+
+This is my own experience, from December 2026. Charted Roots does far more than this plugin, and yours may behave differently. Whichever plugin you use, keep your vault in git or backed up, so you can see what changed.
 
 ## Relationships
 
 ````
-```kinship-relationships
+```family-relationships
 ```
 ````
 
@@ -21,7 +29,7 @@ Options, one per line inside the block:
 ## Timeline
 
 ````
-```kinship-timeline
+```family-timeline
 ```
 ````
 
@@ -32,7 +40,7 @@ If you keep separate event notes, they are included too. An event note has `even
 ## Media
 
 ````
-```kinship-media
+```family-media
 ```
 ````
 
@@ -76,7 +84,7 @@ npm install
 npm run build
 ```
 
-Copy `main.js`, `manifest.json` and `styles.css` into `<vault>/.obsidian/plugins/kinship-blocks/`, then enable the plugin in Obsidian's settings.
+Copy `main.js`, `manifest.json` and `styles.css` into `<vault>/.obsidian/plugins/family-relationships/`, then enable the plugin in Obsidian's settings.
 
 ## Tests
 

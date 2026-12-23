@@ -1,6 +1,6 @@
 {
-	"id": "kinship-blocks",
-	"name": "Kinship Blocks",
+	"id": "family-relationships",
+	"name": "Family Relationships",
 	"version": "1.0.0",
 	"minAppVersion": "1.4.0",
 	"description": "Show parents, spouses, children, siblings and a life timeline inside person notes, read from their properties. Never edits your notes.",

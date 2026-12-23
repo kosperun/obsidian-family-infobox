@@ -1,5 +1,5 @@
 {
-  "name": "kinship-blocks",
+  "name": "family-relationships",
   "version": "1.0.0",
   "description": "Obsidian plugin that shows family relationships and a life timeline inside person notes, without ever editing them",
   "main": "main.js",
