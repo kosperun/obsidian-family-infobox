@@ -1,8 +1,32 @@
-# Family Relationships
+# Family Infobox
 
-An Obsidian plugin that shows a person's family and life events inside their note, using the note's own properties.
+Shows a person's family relationships and life events in a box inside their note, much like the infobox beside a Wikipedia article. The facts come from the note's own properties.
 
-It only reads. The plugin contains no code that changes your notes. Edit the properties yourself, and the blocks update.
+![A person note with a timeline box and a family box](images/screenshot.png)
+
+It only reads. The plugin contains no code that changes your notes. Edit the properties yourself, and the boxes update. It doesn't draw tree charts, import GEDCOM files or edit relatives for you.
+
+## Getting started
+
+You need one note per person, in any folder. Paste this into a note, change the names, and link to the notes of the relatives:
+
+````markdown
+---
+born: 1850-03-12
+died: 1901
+father: "[[George Reed]]"
+mother: "[[Mary Reed]]"
+spouse: "[[Ann Hill]]"
+---
+
+```family-relationships
+```
+
+```family-timeline
+```
+````
+
+You don't have to fill in both sides. If Joe's note names Tom as his father, Joe appears in Tom's box too. To avoid pasting the blocks each time, put them in a template for the core Templates plugin.
 
 ## Why I made it
 
@@ -73,7 +97,7 @@ Dates can be `1850`, `1850-03`, `1850-03-12` or `12 MAR 1850`, with `ABT`, `EST`
 
 ## Coming from Charted Roots
 
-The property names match, so your notes work as they are. To keep the blocks you already have (`charted-roots-relationships`, `charted-roots-timeline`, `charted-roots-media`), turn off the Charted Roots plugin, then turn on "Show Charted Roots blocks" in this plugin's settings. Not every option of those blocks is supported.
+This plugin works on its own. If your notes were made with Charted Roots, the property names match, so your notes work as they are. To keep the blocks you already have (`charted-roots-relationships`, `charted-roots-timeline`, `charted-roots-media`), turn off the Charted Roots plugin, then turn on "Show Charted Roots blocks" in this plugin's settings. Not every option of those blocks is supported.
 
 This plugin is independent and is not affiliated with Charted Roots. It has no charts, maps, GEDCOM import or note editing; use Charted Roots if you need those.
 
@@ -84,7 +108,7 @@ npm install
 npm run build
 ```
 
-Copy `main.js`, `manifest.json` and `styles.css` into `<vault>/.obsidian/plugins/family-relationships/`, then enable the plugin in Obsidian's settings.
+Copy `main.js`, `manifest.json` and `styles.css` into `<vault>/.obsidian/plugins/family-infobox/`, then enable the plugin in Obsidian's settings.
 
 ## Tests
 

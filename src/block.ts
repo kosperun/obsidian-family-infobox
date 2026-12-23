@@ -1,5 +1,5 @@
 import { Keymap, MarkdownRenderChild, TFile } from 'obsidian';
-import type FamilyRelationshipsPlugin from './main';
+import type FamilyInfoboxPlugin from './main';
 import type { Ref, Relative } from './family';
 
 export type BlockKind = 'relationships' | 'timeline' | 'media';
@@ -22,7 +22,7 @@ export class FamilyBlock extends MarkdownRenderChild {
 
 	constructor(
 		containerEl: HTMLElement,
-		private readonly plugin: FamilyRelationshipsPlugin,
+		private readonly plugin: FamilyInfoboxPlugin,
 		private readonly kind: BlockKind,
 		source: string,
 		private readonly path: string

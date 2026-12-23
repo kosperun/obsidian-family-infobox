@@ -1,9 +1,9 @@
 {
-	"id": "family-relationships",
-	"name": "Family Relationships",
+	"id": "family-infobox",
+	"name": "Family Infobox",
 	"version": "1.0.0",
 	"minAppVersion": "1.4.0",
-	"description": "Show parents, spouses, children, siblings and a life timeline inside person notes, read from their properties. Never edits your notes.",
+	"description": "Shows a person's parents, spouses, children, siblings and life timeline in a box inside their note. Read-only: no tree charts, no editing.",
 	"author": "Kostiantyn Perun",
 	"authorUrl": "https://github.com/kosperun",
 	"isDesktopOnly": false

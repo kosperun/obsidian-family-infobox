@@ -5,24 +5,24 @@ import type { BlockKind } from './block';
 import { FamilyIndex } from './family';
 import type { NoteSource } from './family';
 
-interface FamilyRelationshipsSettings {
+interface FamilyInfoboxSettings {
 	showSiblings: boolean;
 	chartedRootsBlocks: boolean;
 }
 
-const DEFAULT_SETTINGS: FamilyRelationshipsSettings = { showSiblings: true, chartedRootsBlocks: false };
+const DEFAULT_SETTINGS: FamilyInfoboxSettings = { showSiblings: true, chartedRootsBlocks: false };
 
 const KINDS: BlockKind[] = ['relationships', 'timeline', 'media'];
 
-export default class FamilyRelationshipsPlugin extends Plugin {
-	settings: FamilyRelationshipsSettings = DEFAULT_SETTINGS;
+export default class FamilyInfoboxPlugin extends Plugin {
+	settings: FamilyInfoboxSettings = DEFAULT_SETTINGS;
 	readonly blocks = new Set<FamilyBlock>();
 	private cached: FamilyIndex | null = null;
 	private chartedRootsRegistered = false;
 
 	async onload(): Promise<void> {
-		this.settings = Object.assign({}, DEFAULT_SETTINGS, (await this.loadData()) as Partial<FamilyRelationshipsSettings> | null);
-		this.addSettingTab(new FamilyRelationshipsSettingTab(this));
+		this.settings = Object.assign({}, DEFAULT_SETTINGS, (await this.loadData()) as Partial<FamilyInfoboxSettings> | null);
+		this.addSettingTab(new FamilyInfoboxSettingTab(this));
 		for (const kind of KINDS) this.registerBlock(`family-${kind}`, kind);
 		if (this.settings.chartedRootsBlocks) this.registerChartedRootsBlocks();
 
@@ -84,7 +84,7 @@ export default class FamilyRelationshipsPlugin extends Plugin {
 			this.chartedRootsRegistered = true;
 		} catch {
 			// Obsidian allows one plugin per block name.
-			new Notice('Family Relationships: turn off the Charted Roots plugin first, then restart Obsidian.');
+			new Notice('Family Infobox: turn off the Charted Roots plugin first, then restart Obsidian.');
 		}
 	}
 }
@@ -95,8 +95,8 @@ const CHARTED_ROOTS = {
 	desc: 'Also draw the relationships, timeline and media blocks written for the Charted Roots plugin. Turn that plugin off first.',
 };
 
-class FamilyRelationshipsSettingTab extends PluginSettingTab {
-	constructor(private readonly plugin: FamilyRelationshipsPlugin) {
+class FamilyInfoboxSettingTab extends PluginSettingTab {
+	constructor(private readonly plugin: FamilyInfoboxPlugin) {
 		super(plugin.app, plugin);
 	}
 
@@ -109,7 +109,7 @@ class FamilyRelationshipsSettingTab extends PluginSettingTab {
 	}
 
 	getControlValue(key: string): unknown {
-		return this.plugin.settings[key as keyof FamilyRelationshipsSettings];
+		return this.plugin.settings[key as keyof FamilyInfoboxSettings];
 	}
 
 	async setControlValue(key: string, value: unknown): Promise<void> {
