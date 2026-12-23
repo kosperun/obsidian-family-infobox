@@ -28,10 +28,13 @@ jobs:
             - name: Build
               run: npm run build
 
-            - name: Attest main.js
+            - name: Attest release assets
               uses: actions/attest-build-provenance@v2
               with:
-                  subject-path: main.js
+                  subject-path: |
+                      main.js
+                      manifest.json
+                      styles.css
 
             - name: Create GitHub Release
               env:

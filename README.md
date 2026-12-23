@@ -1,10 +1,12 @@
 # Family Infobox
 
-Shows a person's family relationships and life events in a box inside their note, much like the infobox beside a Wikipedia article. The facts come from the note's own properties.
+A genealogy plugin for people who keep their family tree in Obsidian, with one note per person. It shows that person's family relationships and life events in a box inside their note, much like the infobox beside a Wikipedia article. The facts come from the note's own properties.
 
 ![A person note with a timeline box and a family box](images/screenshot.png)
 
 It only reads. The plugin contains no code that changes your notes. Edit the properties yourself, and the boxes update. It doesn't draw tree charts, import GEDCOM files or edit relatives for you.
+
+To find relatives, it looks through the properties of all notes in your vault. Everything stays on your device: the plugin makes no network requests.
 
 ## Getting started
 

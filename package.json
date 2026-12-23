@@ -1,7 +1,7 @@
 {
   "name": "family-infobox",
-  "version": "1.0.0",
-  "description": "Obsidian plugin that shows family relationships and a life timeline inside person notes, without ever editing them",
+  "version": "1.0.1",
+  "description": "Obsidian genealogy plugin that shows family relationships and a life timeline inside person notes, without ever editing them",
   "main": "main.js",
   "scripts": {
     "dev": "node esbuild.config.mjs",
@@ -9,7 +9,12 @@
     "lint": "eslint .",
     "test": "vitest run"
   },
-  "keywords": ["obsidian", "plugin", "genealogy", "family"],
+  "keywords": [
+    "obsidian",
+    "plugin",
+    "genealogy",
+    "family"
+  ],
   "author": "Kostiantyn Perun",
   "license": "MIT",
   "devDependencies": {
