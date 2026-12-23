@@ -1,0 +1,27 @@
+{
+  "name": "kinship-blocks",
+  "version": "1.0.0",
+  "description": "Obsidian plugin that shows family relationships and a life timeline inside person notes, without ever editing them",
+  "main": "main.js",
+  "scripts": {
+    "dev": "node esbuild.config.mjs",
+    "build": "tsc --noEmit --skipLibCheck && node esbuild.config.mjs production",
+    "lint": "eslint .",
+    "test": "vitest run"
+  },
+  "keywords": ["obsidian", "plugin", "genealogy", "family"],
+  "author": "Kostiantyn Perun",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "esbuild": "^0.25.0",
+    "eslint": "^9.0.0",
+    "eslint-plugin-obsidianmd": "latest",
+    "globals": "latest",
+    "obsidian": "latest",
+    "tslib": "^2.8.0",
+    "typescript": "^5.0.0",
+    "typescript-eslint": "latest",
+    "vitest": "^3.0.0"
+  }
+}
